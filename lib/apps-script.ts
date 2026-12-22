@@ -29,10 +29,11 @@ import { normalizeDriveImageUrl } from "./utils";
 const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL || "";
 const APPS_SCRIPT_SECRET = process.env.APPS_SCRIPT_SECRET || "";
 
-// Mock is ONLY active when APPS_SCRIPT_URL is not provided or NEXT_PUBLIC_USE_MOCK is explicitly true without URL
+// Mock aktif otomatis jika APPS_SCRIPT_URL kosong, atau jika NEXT_PUBLIC_USE_MOCK=true
 const USE_MOCK =
-  process.env.NEXT_PUBLIC_USE_MOCK === "true" &&
-  (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === "");
+  process.env.NEXT_PUBLIC_USE_MOCK === "true" ||
+  !APPS_SCRIPT_URL ||
+  APPS_SCRIPT_URL.trim() === "";
 
 // ── Data Normalizers ───────────────────────────────────────────────────────────
 /**
